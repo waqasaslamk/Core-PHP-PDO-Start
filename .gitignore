@@ -1,0 +1,2 @@
+# Holds the MySQL password, so it must never be uploaded.
+config.php
