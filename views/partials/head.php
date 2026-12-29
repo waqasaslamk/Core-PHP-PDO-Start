@@ -12,4 +12,5 @@
 </head>
 
 <body class="h-full">
-    <div class="min-h-full">
+    <!-- A column at least as tall as the screen, so the footer can sit at the bottom -->
+    <div class="flex min-h-full flex-col">
