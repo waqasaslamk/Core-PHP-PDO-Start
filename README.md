@@ -89,3 +89,13 @@ The `users` table starts empty, and the pages do not use it yet.
 | `Address already in use` | Use another port, such as `php -S localhost:8080` |
 
 This project is for learning. PHP's built-in server and the Tailwind CDN script are not meant for a live website.
+
+## Contact
+
+<img src="https://waqasaslamk.com/waqasaslamk.com.png" alt="Waqas Aslam" width="120">
+
+**Waqas Aslam**, web developer working with PHP, WordPress and Laravel
+
+- Website: [waqasaslamk.com](https://waqasaslamk.com)
+- GitHub: [@waqasaslamk](https://github.com/waqasaslamk)
+- Email: [waqasaslamdev@gmail.com](mailto:waqasaslamdev@gmail.com)
