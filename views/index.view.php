@@ -9,7 +9,7 @@
     <div class="mx-auto max-w-7xl py-6 px-4 sm:px-6 lg:px-8">
         <p>Hello. Welcome to the home page.</p>
 
-        <h2 class="mt-6 text-xl font-bold">Posts</h2>
+        <h2 class="mt-6 text-xl font-bold">Posts From Database</h2>
 
         <?php /* $posts comes from controllers/index.php. */ ?>
         <?php if (empty($posts)) : ?>
@@ -24,6 +24,19 @@
                 <?php endforeach; ?>
             </ul>
         <?php endif; ?>
+
+        <?php /* Build the example URL. HTTP_HOST is the address the visitor is using,
+                 for example localhost:8000, and $posts[0]['id'] is the id of the first post.
+                 It is skipped when there are no posts. */ ?>
+        <?php if (!empty($posts)) : ?>
+            <?php $path = '/?id=' . $posts[0]['id']; ?>
+            <h3 class="mt-6 text-xl font-bold">
+                Open
+                <a href="<?= $path ?>" class="text-blue-600 underline"><?= htmlspecialchars($_SERVER['HTTP_HOST'] . $path) ?></a>
+                to see a specific post
+            </h3>
+        <?php endif; ?>
+
     </div>
 </main>
 

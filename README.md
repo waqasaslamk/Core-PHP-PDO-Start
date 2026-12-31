@@ -11,7 +11,7 @@ A small website in plain PHP, with no framework. It shows how a router, controll
 ## What you need
 
 - PHP 8.0 or newer, with the `pdo_mysql` extension
-- MySQL, running on your computer
+- MySQL or MariaDB, running on your computer. [XAMPP](https://www.apachefriends.org) includes it, together with phpMyAdmin
 - An internet connection, because the page styles (Tailwind CSS) load online
 
 ## Setup
@@ -31,15 +31,24 @@ Copy `config.example.php` and name the copy `config.php`:
 cp config.example.php config.php
 ```
 
-Open `config.php` and type your MySQL username and password. Git ignores this file, so your password is never uploaded.
+The example login is `root` with an empty password, which is the XAMPP default. If your MySQL login is different, change it in `config.php`. Git ignores this file, so your password is never uploaded.
 
-**3. Create the database**
+**3. Import the database**
+
+The file `myapp.sql` has all the SQL queries. It creates the `myapp` database, the `posts` and `users` tables, and two sample posts.
+
+1. Start **Apache** and **MySQL** in the XAMPP Control Panel.
+2. Open http://localhost/phpmyadmin
+3. Click the **Import** tab. You do not need to create a database first.
+4. Choose `myapp.sql` from the project folder and click **Import**.
+
+Or, instead of phpMyAdmin, run this in the terminal. It does the same job:
 
 ```
 php setup-database.php
 ```
 
-This creates the `myapp` database, the `posts` and `users` tables, and two sample posts. Your MySQL user needs permission to create a database. It is safe to run again, because it never deletes existing data.
+Both ways are safe to repeat, because they never delete existing data.
 
 **4. Start the website**
 
@@ -47,11 +56,11 @@ This creates the `myapp` database, the `posts` and `users` tables, and two sampl
 php -S localhost:8000
 ```
 
-Open http://localhost:8000 in your browser. Press `Ctrl + C` in the terminal to stop the server.
+Open http://localhost:8000 in your browser. To see one post, add its id to the URL, for example http://localhost:8000/?id=1. Press `Ctrl + C` in the terminal to stop the server.
 
 ## How a page loads
 
-1. `index.php` receives every request and loads the router.
+1. `index.php` receives every request. If the URL has an id, such as `/?id=1`, it shows that post as raw data. If not, it loads the router.
 2. `router.php` matches the URL to a controller.
 3. The controller prepares the data. The Home controller reads the posts from MySQL.
 4. The view prints the HTML.
@@ -68,7 +77,8 @@ Open http://localhost:8000 in your browser. Press `Ctrl + C` in the terminal to 
 | `Database.php` | Connects to MySQL and runs queries |
 | `functions.php` | Helper functions |
 | `config.example.php` | Example settings to copy to `config.php` |
-| `setup-database.php` | Creates the database and tables |
+| `myapp.sql` | SQL queries to import the database |
+| `setup-database.php` | Creates the same database from the terminal |
 
 ## Database tables
 
@@ -84,7 +94,8 @@ The `users` table starts empty, and the pages do not use it yet.
 | Problem | What to do |
 |---|---|
 | `Access denied for user` | Check the username and password in `config.php` |
-| `Unknown database 'myapp'` | Run `php setup-database.php` |
+| `Unknown database 'myapp'` | Import `myapp.sql` in phpMyAdmin |
+| `Connection refused` | Start MySQL in the XAMPP Control Panel |
 | `could not find driver` | Turn on the `pdo_mysql` extension in `php.ini` |
 | `Address already in use` | Use another port, such as `php -S localhost:8080` |
 

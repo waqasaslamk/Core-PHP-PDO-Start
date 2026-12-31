@@ -3,6 +3,7 @@
 // SETUP: creates the database and the posts and users tables, then adds two sample posts.
 // Run it once in the terminal: php setup-database.php
 // It is safe to run again: it never deletes or replaces existing data.
+// It does the same job as importing myapp.sql in phpMyAdmin, so you need only one of them.
 
 // Only allow the terminal, so website visitors cannot run this file.
 if (PHP_SAPI !== 'cli') {
@@ -13,11 +14,6 @@ if (PHP_SAPI !== 'cli') {
 require __DIR__ . '/Database.php';
 
 $config = require __DIR__ . '/config.php';
-
-if ($config['password'] === '') {
-    echo "Type your MySQL password in config.php first, then run this again.\n";
-    exit(1);
-}
 
 try {
     // Connect without a database name, because the database may not exist yet.
@@ -47,12 +43,13 @@ try {
 
     // Add the sample posts only when the table is empty.
     if ($db->query("SELECT COUNT(*) FROM posts")->fetchColumn() == 0) {
-        $db->query("INSERT INTO posts (title) VALUES ('My First Blog Post'), ('My Second Blog Post')");
+        $db->query("INSERT INTO posts (title) VALUES ('First Post'), ('Second Post')");
     }
 
     $count = $db->query("SELECT COUNT(*) FROM posts")->fetchColumn();
     echo "Connected to '{$dbname}'. The posts table has {$count} posts.\n";
 } catch (PDOException $e) {
     echo "Something went wrong: {$e->getMessage()}\n";
+    echo "Check that MySQL is running and that the login in config.php is correct.\n";
     exit(1);
 }

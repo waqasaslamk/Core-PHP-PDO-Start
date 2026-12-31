@@ -29,14 +29,16 @@ class Database
     // fetch() for one row or fetchAll() for every row.
     //
     // SECURITY: never put user input (from a form or URL) directly into $query.
-    // That allows SQL injection. This method does not accept parameters yet.
-    public function query($query)
+    // That allows SQL injection. Write a placeholder such as :id in the SQL and
+    // send the real value in $params, for example:
+    // query("select * from posts where id = :id", [':id' => $id])
+    public function query($query, $params = [])
     {
         // Step 1: prepare the SQL.
         $statement = $this->connection->prepare($query);
 
-        // Step 2: run it.
-        $statement->execute();
+        // Step 2: run it. The values in $params replace the placeholders safely.
+        $statement->execute($params);
 
         // Step 3: give the result back to the caller.
         return $statement;
